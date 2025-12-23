@@ -1,0 +1,20 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "payment-rules"
+handle = "payment-rules"
+uid = "de1e42f7-1fac-82d9-7a6b-3fe91198d7481d07a9b0"
+type = "payment_customization"
+
+  [[extensions.targeting]]
+  target = "cart.payment-methods.transform.run"
+  input_query = "src/cart_payment_methods_transform_run.graphql"
+  export = "cart-payment-methods-transform-run"
+
+  [extensions.build]
+  path = "dist/function.wasm"
+
+  [[extensions.metafields]]
+  namespace = "payment_rules"
+  key = "settings"
+  owner_type="shop"
